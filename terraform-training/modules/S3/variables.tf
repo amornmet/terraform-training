@@ -1,5 +1,5 @@
 variable "bucket_name" {
-  description = "bucket-pliw-s3-tf"
+  description = "ชื่อของ S3 Bucket (ต้องไม่ซ้ำทั่วโลก)"
   type = string
 }
 
