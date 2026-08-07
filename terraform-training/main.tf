@@ -1,34 +1,31 @@
 terraform {
-  required_version = ">=1.5.0"
+  required_version = ">= 1.5.0"
   required_providers {
     aws = {
-        source = "hachicorp/aws"
-        version = "~> 5.0"
+      source = "hashicorp/aws"
+      version = "~> 5.0"
     }
   }
 }
 
 provider "aws" {
   region = var.aws_region
-
-  default_tags {
-    tags = {
-        Environment = var.environment
-        ManagedBy = "Terraform"
-    }
-  }
 }
 
-data "aws_availability_zones" "available" {
-  state = "available"
+resource "random_string" "suffix" {
+  length = 6
+  special = false
+  upper = false
 }
 
-data "aws_ami" "amazone_linux_2023" {
-  most_recent = true
-  owners = ["amazon"]
+module "s3_storage" {
+  source = "./modules/S3"
+  bucket_name = "${var.project_prefix}-data-bucket-${random_string.suffix.result}"
+}
 
-  filter {
-    name = "name"
-    values = ["al2023-ami-2023.*x86_64"]
-  }
+module "iam_security" {
+  source = "./modules/iam"
+  user_name = "${var.project_prefix}-worker-user"
+  role_name = "${var.project_prefix}-s3-role"
+  target_bucket_arn = module.s3_storage.bucket_arn
 }
