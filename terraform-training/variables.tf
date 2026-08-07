@@ -1,6 +1,6 @@
 variable "aws_region" {
   type = string
-  default = "ap-southeast-7"
+  default = "ap-southeast-2"
 }
 
 variable "project_prefix" {

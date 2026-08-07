@@ -9,7 +9,7 @@ resource "aws_iam_user" "worker" {
 data "aws_iam_policy_document" "assume_role_trust" {
   statement {
     effect  = "Allow"
-    actions = [ "sts.AssumeRole" ]
+    actions = [ "sts:AssumeRole" ]
 
     principals {
       type = "AWS"
